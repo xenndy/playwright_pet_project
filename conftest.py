@@ -22,14 +22,11 @@ def book_page(page):
 def cart_page(page):
     return CartPage(page)
 
-SCREENSHOTS_DIR = Path("screenshots")
 TRACES_DIR = Path("traces")
-VIDEOS_DIR = Path("videos")
 HEADLESS = os.getenv("HEADLESS", "1") not in ("0", "false", "False")
 
 @pytest.fixture(scope="session", autouse=True)
 def directories():
-    SCREENSHOTS_DIR.mkdir(exist_ok=True)
     TRACES_DIR.mkdir(exist_ok=True)
 
 @pytest.fixture(scope="session")
